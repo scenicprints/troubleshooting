@@ -1,23 +1,32 @@
 # Troubleshooting log
 
-## Pixel 11 Pro: screen flicks on/off, then shuts down (opened 2026-12-25)
+## Pixel 11 Pro: screen flicks on/off, then restarts (opened 2026-12-25)
 
-**Status:** open, cause not confirmed
+**Status:** cause found; no crashes recorded after Apple Music was reinstalled. Watching.
 
-**What we know**
-- Happens in normal mode. Stops in safe mode. Came back after returning to normal mode.
-- Apps used just before: Nova Launcher, Redfin, Apple Music.
+**Cause:** an Android 17 bug. The phone's built-in "System UI" (status bar, lock screen, music controls) crashes when it reads certain album cover pictures. It then restarts and hits the same picture again, so it loops.
 
-**Best guess:** an installed app. Nova Launcher is first suspect because it runs all the time as the home screen.
+**Proof from the bug report**
+- 36 System UI crashes on 2026-12-25, 5:38 PM to 6:25 PM, all the same error: `can't create bitmap without a color space`, in the media controls code.
+- Android restarted itself trying to fix it (Rescue Party).
+- Apple Music was reinstalled at 6:30 PM. No more crashes up to the report at 6:56 PM.
+- Other people report the same bug with other music apps: https://github.com/GrapheneOS/os-issue-tracker/issues/9320
 
-**To try (record the result of each)**
-1. [ ] In safe mode: switch home app to Pixel Launcher, uninstall Nova, restart
-2. [x] Uninstall Redfin - done by user; result not reported yet
-3. [x] Uninstall and reinstall Apple Music - done by user; result not reported yet (app is back on the phone, so not ruled out)
-4. [ ] Remove other recently added or updated apps, one at a time
-5. [ ] Update the phone and apps
+**Not proven:** that it was Apple Music, and which song. It is the best fit.
 
-**Next:** get the phone's own crash records (bug report, or USB to a computer).
-Bug reports hold private info: never commit one to this repo.
+**Ruled out as the crashing app:** Nova Launcher (first guess, wrong), Redfin.
 
-**Don't do yet:** factory reset (erases the phone; last resort)
+**If it comes back**
+1. Go into safe mode.
+2. Uninstall Apple Music.
+3. Restart normally.
+4. Install Apple Music again and skip the song/album that was playing.
+5. If a recovery screen appears, choose "Try again". Do NOT choose "Factory data reset" (erases the phone).
+
+**Real fix:** a phone update from Google. Check Settings > System > Software updates.
+
+## Lessons
+- No computer available; phone only.
+- Get the crash report before guessing at apps.
+- Bug reports go through Google Drive. Files over 10 MB need link sharing turned on for a moment, then off.
+- Never put a bug report in this repo; it has private info.
