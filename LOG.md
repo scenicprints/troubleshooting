@@ -26,7 +26,7 @@
 **Real fix:** a phone update from Google. Check Settings > System > Software updates.
 
 ## Lessons
-- No computer available; phone only.
+- No computer was at hand that night, only the phone. (The user does own computers.)
 - Get the crash report before guessing at apps.
 - Bug reports go through Google Drive. Files over 10 MB need link sharing turned on for a moment, then off.
 - Never put a bug report in this repo; it has private info.
